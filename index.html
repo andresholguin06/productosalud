@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Registro de Pacientes</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+        background:#f4f7fb;
+        padding:40px;
+    }
+
+    .container{
+        max-width:900px;
+        margin:auto;
+        background:white;
+        padding:30px;
+        border-radius:15px;
+        box-shadow:0 5px 20px rgba(0,0,0,.1);
+    }
+
+    h1{
+        text-align:center;
+        margin-bottom:30px;
+        color:#0b4f6c;
+    }
+
+    .form-grid{
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+        gap:20px;
+    }
+
+    .campo{
+        display:flex;
+        flex-direction:column;
+    }
+
+    .campo label{
+        margin-bottom:6px;
+        font-weight:bold;
+        color:#333;
+    }
+
+    .campo input,
+    .campo select,
+    .campo textarea{
+        padding:12px;
+        border:1px solid #ccc;
+        border-radius:8px;
+        font-size:15px;
+        transition:0.3s;
+    }
+
+    .campo input:focus,
+    .campo select:focus,
+    .campo textarea:focus{
+        border-color:#0b84ff;
+        outline:none;
+        box-shadow:0 0 5px rgba(11,132,255,.3);
+    }
+
+    textarea{
+        resize:none;
+    }
+
+    .full{
+        grid-column:1/-1;
+    }
+
+    .btn{
+        margin-top:30px;
+        width:100%;
+        background:#0b84ff;
+        color:white;
+        border:none;
+        padding:15px;
+        font-size:17px;
+        border-radius:10px;
+        cursor:pointer;
+        transition:.3s;
+    }
+
+    .btn:hover{
+        background:#0668c9;
+    }
+
+    .mensaje{
+        margin-top:20px;
+        text-align:center;
+        font-weight:bold;
+    }
+
+    .success{
+        color:green;
+    }
+
+    .error{
+        color:red;
+    }
+
+    .titulo-seccion{
+        margin-top:25px;
+        margin-bottom:15px;
+        color:#0b4f6c;
+        border-bottom:2px solid #eee;
+        padding-bottom:5px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Registro de Pacientes</h1>
+
+    <div class="form-grid">
+
+        <h2 class="titulo-seccion full">Datos Personales</h2>
+
+        <div class="campo">
+            <label>Nombre completo</label>
+            <input type="text" id="nombre">
+        </div>
+
+        <div class="campo">
+            <label>Edad</label>
+            <input type="number" id="edad">
+        </div>
+
+        <div class="campo">
+            <label>Sexo</label>
+            <select id="sexo">
+                <option value="">Seleccionar</option>
+                <option>Masculino</option>
+                <option>Femenino</option>
+                <option>Otro</option>
+            </select>
+        </div>
+
+        <div class="campo">
+            <label>Fecha de nacimiento</label>
+            <input type="date" id="fechaNacimiento">
+        </div>
+
+        <div class="campo">
+            <label>Teléfono</label>
+            <input type="tel" id="telefono">
+        </div>
+
+        <div class="campo">
+            <label>Correo electrónico</label>
+            <input type="email" id="correo">
+        </div>
+
+        <div class="campo full">
+            <label>Dirección</label>
+            <textarea id="direccion" rows="3"></textarea>
+        </div>
+
+        <h2 class="titulo-seccion full">Información Médica</h2>
+
+        <div class="campo">
+            <label>Tipo de sangre</label>
+            <select id="sangre">
+                <option value="">Seleccionar</option>
+                <option>O+</option>
+                <option>O-</option>
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+            </select>
+        </div>
+
+        <div class="campo">
+            <label>Alergias</label>
+            <input type="text" id="alergias">
+        </div>
+
+        <div class="campo">
+            <label>Enfermedades</label>
+            <input type="text" id="enfermedades">
+        </div>
+
+        <div class="campo">
+            <label>Medicamentos actuales</label>
+            <input type="text" id="medicamentos">
+        </div>
+
+        <div class="campo full">
+            <label>Motivo de consulta</label>
+            <textarea id="motivo" rows="4"></textarea>
+        </div>
+
+    </div>
+
+    <button class="btn" onclick="guardarPaciente()">
+        Guardar Paciente
+    </button>
+
+    <div id="mensaje" class="mensaje"></div>
+
+</div>
+
+<script>
+
+function guardarPaciente(){
+
+    const datos = {
+        nombre: document.getElementById("nombre").value,
+        edad: document.getElementById("edad").value,
+        sexo: document.getElementById("sexo").value,
+        fechaNacimiento: document.getElementById("fechaNacimiento").value,
+        telefono: document.getElementById("telefono").value,
+        correo: document.getElementById("correo").value,
+        direccion: document.getElementById("direccion").value,
+        sangre: document.getElementById("sangre").value,
+        alergias: document.getElementById("alergias").value,
+        enfermedades: document.getElementById("enfermedades").value,
+        medicamentos: document.getElementById("medicamentos").value,
+        motivo: document.getElementById("motivo").value
+    };
+
+    // VALIDACIÓN
+    if(
+        datos.nombre === "" ||
+        datos.edad === "" ||
+        datos.sexo === "" ||
+        datos.telefono === ""
+    ){
+        mostrarMensaje("Completa los campos obligatorios", false);
+        return;
+    }
+
+    // ENVÍO
+    fetch("TU_URL_DE_GOOGLE_SCRIPT_AQUI",{
+        method:"POST",
+        body:JSON.stringify(datos),
+        headers:{
+            "Content-Type":"application/json"
+        }
+    })
+    .then(response => {
+        mostrarMensaje("Paciente registrado correctamente", true);
+        limpiarFormulario();
+    })
+    .catch(error => {
+        mostrarMensaje("Error al guardar", false);
+        console.error(error);
+    });
+
+}
+
+function mostrarMensaje(texto, exito){
+
+    const mensaje = document.getElementById("mensaje");
+
+    mensaje.innerText = texto;
+
+    if(exito){
+        mensaje.className = "mensaje success";
+    }else{
+        mensaje.className = "mensaje error";
+    }
+}
+
+function limpiarFormulario(){
+
+    const inputs = document.querySelectorAll("input, textarea, select");
+
+    inputs.forEach(input => {
+        input.value = "";
+    });
+}
+
+</script>
+
+</body>
+</html>
